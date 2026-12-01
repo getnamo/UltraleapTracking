@@ -156,6 +156,10 @@ UBodyStateSkeleton::UBodyStateSkeleton(const FObjectInitializer& ObjectInitializ
 		Bones[(int32) EBodyStateBasicBoneType::BONE_PINKY_2_INTERMEDIATE_R]);
 	Bones[(int32) EBodyStateBasicBoneType::BONE_PINKY_2_INTERMEDIATE_R]->AddChild(
 		Bones[(int32) EBodyStateBasicBoneType::BONE_PINKY_3_DISTAL_R]);
+
+	// Track by default: merging (and every estimator) only runs while the merged skeleton is tracking, and
+	// otherwise only a body state anim instance would turn it on.
+	bTrackingActive = true;
 }
 
 UBodyStateBone* UBodyStateSkeleton::RootBone()
