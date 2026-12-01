@@ -80,13 +80,25 @@ bool FBodyState::RemoveMergingFunction(int32 MergingFunctionId)
 void FBodyState::AddBoneSceneListener(UBodyStateBoneComponent* Listener)
 {
 	//todo fill set listener transform
-	BodyStateInputDevice->AddBoneSceneListener(Listener);
+	if (BodyStateInputDevice.IsValid())
+	{
+		BodyStateInputDevice->AddBoneSceneListener(Listener);
+	}
+	else
+	{
+		//Input device isn't created yet (or never will be, e.g. -nullrhi); attach once it is
+		PendingBoneSceneListeners.AddUnique(Listener);
+	}
 }
 
 void FBodyState::RemoveBoneSceneListener(UBodyStateBoneComponent* Listener)
 {
 	//todo fill set listener transform
-	BodyStateInputDevice->RemoveBoneSceneListener(Listener);
+	PendingBoneSceneListeners.Remove(Listener);
+	if (BodyStateInputDevice.IsValid())
+	{
+		BodyStateInputDevice->RemoveBoneSceneListener(Listener);
+	}
 }
 
 TSharedPtr< class IInputDevice > FBodyState::CreateInputDevice(const TSharedRef< FGenericApplicationMessageHandler >& InMessageHandler)
@@ -97,6 +109,16 @@ TSharedPtr< class IInputDevice > FBodyState::CreateInputDevice(const TSharedRef<
 
 	//Forward storage pointer
 	BodyStateInputDevice->SkeletonStorage = SkeletonStorage;
+
+	//Attach listeners that registered before the device existed
+	for (const TWeakObjectPtr<UBodyStateBoneComponent>& Pending : PendingBoneSceneListeners)
+	{
+		if (Pending.IsValid())
+		{
+			BodyStateInputDevice->AddBoneSceneListener(Pending.Get());
+		}
+	}
+	PendingBoneSceneListeners.Empty();
 
 	bActive = true;
 

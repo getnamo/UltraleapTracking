@@ -1094,7 +1094,7 @@ void UBodyStateAnimInstance::ExecuteAutoMapping()
 		}
 		Message += "\n\nEdit the mappings manually in 'Mapped Bone List -> Bone Map' in the preview panel to continue.";
 	}
-	FMessageDialog::Open(EAppMsgType::Ok, FText::FromString(*Message), &TitleText);
+	FMessageDialog::Open(EAppMsgType::Ok, FText::FromString(*Message), TitleText);
 
 #endif
 	

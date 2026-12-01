@@ -39,4 +39,7 @@ private:
 
 	//Built-in devices
 	TSharedPtr<FBodyStateHMDDevice> BSHMDDevice;
+
+	//Bone listeners that registered before the engine created our input device (e.g. components initialized during map load)
+	TArray<TWeakObjectPtr<UBodyStateBoneComponent>> PendingBoneSceneListeners;
 };
