@@ -78,7 +78,7 @@ void FLeapImage::UpdateTextureRegions(UTexture2D* Texture, int32 MipIndex, uint3
 			{
 				for (uint32 RegionIndex = 0; RegionIndex < RegionData->NumRegions; ++RegionIndex)
 				{
-					RHIUpdateTexture2D(
+					RHICmdList.UpdateTexture2D(
 						RegionData->TextureResource->TextureRHI->GetTexture2D(),
 						0,
 						RegionData->Regions[RegionIndex],
